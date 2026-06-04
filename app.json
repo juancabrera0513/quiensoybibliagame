@@ -1,44 +1,62 @@
 {
   "expo": {
-    "name": "Biblia",
-    "slug": "Biblia",
+    "name": "¿Quién Soy? Biblia",
+    "slug": "quien-soy-biblia",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "biblia",
+    "icon": "./assets/images/bible-game-icon.png",
+    "scheme": "quien-soy-biblia",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.juanp.quiensoybiblia",
+      "icon": "./assets/images/bible-game-icon.png"
     },
     "android": {
+      "package": "com.juanp.quiensoybiblia",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#F4F0E6",
+        "foregroundImage": "./assets/images/bible-game-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/bible-game-icon.png",
+      "name": "¿Quién Soy? Biblia",
+      "shortName": "Biblia"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F4F0E6",
+          "image": "./assets/images/bible-game-icon.png",
+          "imageWidth": 120,
           "android": {
-            "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "image": "./assets/images/bible-game-icon.png",
+            "imageWidth": 120
           }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "387eb4f9-46a7-412e-b6b9-f97fcb45bd9c"
+      }
     }
   }
 }

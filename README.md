@@ -1,56 +1,105 @@
-# Welcome to your Expo app 👋
+# ¿Quién Soy? Biblia
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Juego bíblico bilingüe de adivinanzas construido con Expo SDK 56, React Native y Expo Router.
 
-## Get started
+## Funciones
 
-1. Install dependencies
+- Juego en español e inglés.
+- Banco de personajes del Antiguo y Nuevo Testamento.
+- Filtros por dificultad y colección bíblica.
+- Filtros por categoría: mujeres, profetas, discípulos, reyes y líderes.
+- Modo sin tiempo y modo contrarreloj.
+- Partidas configurables de 3, 5, 10, 15, 20, 25 o 30 rondas según contenido disponible.
+- Pistas progresivas con puntaje dinámico.
+- Retroalimentación inmediata por respuesta.
+- Resumen final con puntaje, máximo posible, aciertos, precisión y repaso por ronda.
+- Animaciones de entrada en inicio, progreso, pistas, opciones y retroalimentación.
+- Progreso local con récord, mejor precisión y partidas jugadas.
+- Sonidos cortos y vibración ligera al responder, con opción de silencio.
+- Icono y splash personalizados para el juego.
+- Diseño responsive para móvil y web.
 
-   ```bash
-   npm install
-   ```
+## Comandos
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Instalar dependencias:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Validar TypeScript:
 
-### Other setup steps
+```bash
+npx tsc --noEmit
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Validar lint:
 
-## Learn more
+```bash
+npm run lint
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Iniciar en web:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run web
+```
 
-## Join the community
+Iniciar con Expo:
 
-Join our community of developers creating universal apps.
+```bash
+npm start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Build preview Android con EAS:
+
+```bash
+npm run build:preview:android
+```
+
+Build producción Android con EAS:
+
+```bash
+npm run build:production:android
+```
+
+Build preview iOS con EAS:
+
+```bash
+npm run build:preview:ios
+```
+
+Build producción iOS con EAS:
+
+```bash
+npm run build:production:ios
+```
+
+Antes del primer build remoto, inicia sesión y vincula el proyecto con EAS:
+
+```bash
+npx eas login
+npx eas build:configure
+```
+
+## Estructura principal
+
+- `src/app/index.tsx`: pantalla principal del juego.
+- `src/components/game`: componentes de partida, configuración, pistas, opciones y resultados.
+- `src/data/characters.ts`: banco de personajes y pistas bilingües.
+- `src/lib/game-engine.ts`: reglas de partida, puntuación, filtros y flujo.
+- `src/lib/progress-storage.ts`: guardado local de récords y progreso.
+- `src/hooks/use-game.ts`: estado y acciones del juego.
+- `src/types/game.ts`: tipos compartidos.
+- `eas.json`: perfiles de build para development, preview, preview simulator y production.
+
+## Validación realizada
+
+- `npx tsc --noEmit`
+- `npm run lint`
+
+## Publicación
+
+- `PRIVACY_POLICY.md`: texto base para publicar la politica de privacidad.
+- `STORE_LISTING.md`: textos sugeridos para la ficha de Google Play.
+- El build oficial de Android debe generarse con `npm run build:production:android`; EAS produce un `.aab` para subir a Google Play.
