@@ -2,8 +2,11 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
+import { getCharacterPortrait } from '@/constants/portraits';
+
 type FeedbackPanelProps = {
   isCorrect?: boolean;
+  characterId: string;
   answer: string;
   reference?: string;
   points: number;
@@ -20,6 +23,7 @@ type FeedbackPanelProps = {
 
 export function FeedbackPanel({
   isCorrect,
+  characterId,
   answer,
   reference,
   points,
@@ -39,7 +43,7 @@ export function FeedbackPanel({
       <View style={styles.portraitFrame}>
         <Image
           contentFit="cover"
-          source={require('@/assets/images/david-portrait.png')}
+          source={getCharacterPortrait(characterId)}
           style={styles.portrait}
         />
       </View>

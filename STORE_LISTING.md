@@ -23,8 +23,13 @@ Funciones principales:
 - Partidas de 3, 5, 10, 15, 20, 25 o 30 rondas.
 - Pistas progresivas con puntaje dinamico.
 - Resumen final con repaso por ronda.
+- Racha de aciertos con puntos extra por respuestas correctas seguidas.
+- Logros desbloqueables y record por categoria.
+- Comparte tu resultado con amigos y familia.
+- Modo "pasar y jugar" para 2 personas, cada una con personajes distintos.
 - Record y progreso guardados localmente en el dispositivo.
 - Sonidos, vibracion ligera y opcion de silencio.
+- Anuncio de video opcional para obtener una pista extra sin perder puntos (no obligatorio para jugar).
 
 Ideal para jugar solo, en familia, en clases biblicas, grupos pequenos o como repaso personal.
 
@@ -40,17 +45,25 @@ Biblia, juego biblico, trivia biblica, personajes biblicos, educativo, cristiano
 
 Primera version de ¿Quien Soy? Biblia: juego biblico bilingue de adivinanzas con personajes, pistas progresivas, filtros, modo contrarreloj, progreso local, sonidos y animaciones.
 
+Actualizacion: banco de personajes ampliado, opciones de respuesta variadas por ronda para reducir repeticion, anuncio de video recompensado opcional (Google AdMob) para obtener una pista extra sin perder puntos, racha de aciertos con puntos extra, logros, record por categoria, modo de 2 jugadores (pasar y jugar) y boton para compartir resultado.
+
 ## Data Safety sugerido
 
-La app no recopila ni comparte datos personales.
+La app no requiere cuenta y no recopila datos personales propios.
 
-Datos guardados localmente:
+Datos guardados localmente (no salen del dispositivo):
 
 - Record
 - Mejor precision
 - Partidas jugadas
 
-Estos datos permanecen en el dispositivo y no se transmiten a servidores externos.
+Datos relacionados con anuncios (Google AdMob, para el anuncio recompensado opcional):
+
+- Identificador de publicidad / dispositivo: recopilado, compartido con Google, usado para publicidad y prevencion de fraude. Anuncios configurados como no personalizados.
+- Interacciones con el anuncio (impresiones, si se completo): recopilado, usado para medicion basica de rendimiento.
+- No se recopila informacion de contacto, ubicacion precisa, ni datos financieros o de salud.
+
+Nota: verifica este resumen contra el formulario oficial de Data Safety de Play Console al momento de llenarlo — Google puede actualizar las categorias requeridas, y el formulario permite (y a veces exige) mas detalle por cada tipo de dato.
 
 ## Capturas necesarias
 

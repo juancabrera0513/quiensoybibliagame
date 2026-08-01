@@ -1289,4 +1289,556 @@ export const bibleCharacters: BibleCharacter[] = [
     },
     reference: 'Marcos 15',
   },
+  {
+    id: 'enoc',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Enoc', en: 'Enoch' },
+    clues: {
+      es: [
+        'Fui padre de Matusalén.',
+        'Caminé fielmente con Dios durante muchos años.',
+        'No experimenté la muerte, porque Dios me llevó.',
+      ],
+      en: [
+        'I was the father of Methuselah.',
+        'I walked faithfully with God for many years.',
+        'I did not experience death, because God took me away.',
+      ],
+    },
+    options: {
+      es: ['Enoc', 'Noé', 'Elías', 'Matusalén'],
+      en: ['Enoch', 'Noah', 'Elijah', 'Methuselah'],
+    },
+    reference: 'Génesis 5',
+  },
+  {
+    id: 'lot',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Lot', en: 'Lot' },
+    clues: {
+      es: [
+        'Viajé con mi tío Abraham hacia Canaán.',
+        'Escogí vivir cerca de la ciudad de Sodoma.',
+        'Unos ángeles guiaron a mi familia fuera de la ciudad antes de su destrucción.',
+      ],
+      en: [
+        'I traveled with my uncle Abraham toward Canaan.',
+        'I chose to live near the city of Sodom.',
+        'Angels led my family out of the city before its destruction.',
+      ],
+    },
+    options: {
+      es: ['Lot', 'Isaac', 'Jacob', 'Booz'],
+      en: ['Lot', 'Isaac', 'Jacob', 'Boaz'],
+    },
+    reference: 'Génesis 13; Génesis 19',
+  },
+  {
+    id: 'esau',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Esaú', en: 'Esau' },
+    clues: {
+      es: [
+        'Fui hijo de Isaac y hermano gemelo de Jacob.',
+        'Me gustaba el campo y era un hábil cazador.',
+        'Vendí mi primogenitura por un plato de comida.',
+      ],
+      en: [
+        'I was Isaac\'s son and Jacob\'s twin brother.',
+        'I loved the outdoors and was a skillful hunter.',
+        'I sold my birthright for a meal.',
+      ],
+    },
+    options: {
+      es: ['Esaú', 'Jacob', 'Ismael', 'Abel'],
+      en: ['Esau', 'Jacob', 'Ishmael', 'Abel'],
+    },
+    reference: 'Génesis 25; Génesis 27',
+  },
+  {
+    id: 'rahab',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Rahab', en: 'Rahab' },
+    clues: {
+      es: [
+        'Vivía en una casa junto al muro de Jericó.',
+        'Escondí a dos espías israelitas y los ayudé a escapar.',
+        'Una cuerda escarlata señaló la casa donde mi familia estaría a salvo.',
+      ],
+      en: [
+        'I lived in a house along the wall of Jericho.',
+        'I hid two Israelite spies and helped them escape.',
+        'A scarlet cord marked the house where my family would be safe.',
+      ],
+    },
+    options: {
+      es: ['Rahab', 'Rut', 'Débora', 'Abigail'],
+      en: ['Rahab', 'Ruth', 'Deborah', 'Abigail'],
+    },
+    reference: 'Josué 2; Josué 6',
+  },
+  {
+    id: 'booz',
+    difficulty: 'easy',
+    testament: 'old',
+    name: { es: 'Booz', en: 'Boaz' },
+    clues: {
+      es: [
+        'Era dueño del campo donde una mujer extranjera recogía espigas.',
+        'Fui pariente de Noemí y protegí a su nuera Rut.',
+        'Me casé con Rut y llegué a ser antepasado del rey David.',
+      ],
+      en: [
+        'I owned the field where a foreign woman gathered grain.',
+        'I was Naomi\'s relative and protected her daughter-in-law Ruth.',
+        'I married Ruth and became an ancestor of King David.',
+      ],
+    },
+    options: {
+      es: ['Booz', 'Mardoqueo', 'Isaac', 'Caleb'],
+      en: ['Boaz', 'Mordecai', 'Isaac', 'Caleb'],
+    },
+    reference: 'Rut 2-4',
+  },
+  {
+    id: 'abigail',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Abigail', en: 'Abigail' },
+    clues: {
+      es: [
+        'Estaba casada con un hombre llamado Nabal.',
+        'Llevé alimentos a David y a sus hombres para evitar una tragedia.',
+        'Después de la muerte de Nabal llegué a ser esposa de David.',
+      ],
+      en: [
+        'I was married to a man named Nabal.',
+        'I brought food to David and his men to prevent a tragedy.',
+        'After Nabal died, I became David\'s wife.',
+      ],
+    },
+    options: {
+      es: ['Abigail', 'Betsabé', 'Mical', 'Ester'],
+      en: ['Abigail', 'Bathsheba', 'Michal', 'Esther'],
+    },
+    reference: '1 Samuel 25',
+  },
+  {
+    id: 'eliseo',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Eliseo', en: 'Elisha' },
+    clues: {
+      es: [
+        'Dejé mis bueyes para seguir a un profeta.',
+        'Recogí el manto de Elías después de que fue llevado al cielo.',
+        'Dios me usó para sanar de lepra a Naamán.',
+      ],
+      en: [
+        'I left my oxen to follow a prophet.',
+        'I picked up Elijah\'s cloak after he was taken to heaven.',
+        'God used me to heal Naaman of leprosy.',
+      ],
+    },
+    options: {
+      es: ['Eliseo', 'Elías', 'Isaías', 'Samuel'],
+      en: ['Elisha', 'Elijah', 'Isaiah', 'Samuel'],
+    },
+    reference: '1 Reyes 19; 2 Reyes 2; 2 Reyes 5',
+  },
+  {
+    id: 'natan',
+    difficulty: 'hard',
+    testament: 'old',
+    name: { es: 'Natán', en: 'Nathan' },
+    clues: {
+      es: [
+        'Fui profeta durante el reinado de David.',
+        'Le comuniqué a David la promesa de Dios acerca de su descendencia.',
+        'Usé la historia de una corderita para confrontar el pecado del rey.',
+      ],
+      en: [
+        'I was a prophet during David\'s reign.',
+        'I told David God\'s promise concerning his descendants.',
+        'I used the story of a little lamb to confront the king\'s sin.',
+      ],
+    },
+    options: {
+      es: ['Natán', 'Samuel', 'Gad', 'Eliseo'],
+      en: ['Nathan', 'Samuel', 'Gad', 'Elisha'],
+    },
+    reference: '2 Samuel 7; 2 Samuel 12',
+  },
+  {
+    id: 'josias',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Josías', en: 'Josiah' },
+    clues: {
+      es: [
+        'Comencé a reinar en Judá cuando tenía ocho años.',
+        'Durante mi reinado encontraron el libro de la Ley en el templo.',
+        'Quité los ídolos y renové el pacto del pueblo con Dios.',
+      ],
+      en: [
+        'I began to reign over Judah when I was eight years old.',
+        'During my reign, the Book of the Law was found in the temple.',
+        'I removed idols and renewed the people\'s covenant with God.',
+      ],
+    },
+    options: {
+      es: ['Josías', 'Saúl', 'Salomón', 'Ciro'],
+      en: ['Josiah', 'Saul', 'Solomon', 'Cyrus'],
+    },
+    reference: '2 Reyes 22-23',
+  },
+  {
+    id: 'esdras',
+    difficulty: 'hard',
+    testament: 'old',
+    name: { es: 'Esdras', en: 'Ezra' },
+    clues: {
+      es: [
+        'Fui sacerdote y escriba experto en la Ley.',
+        'Regresé de Babilonia a Jerusalén con un grupo de exiliados.',
+        'Preparé mi corazón para estudiar, practicar y enseñar la Ley de Dios.',
+      ],
+      en: [
+        'I was a priest and a scribe skilled in the Law.',
+        'I returned from Babylon to Jerusalem with a group of exiles.',
+        'I devoted myself to studying, practicing, and teaching God\'s Law.',
+      ],
+    },
+    options: {
+      es: ['Esdras', 'Nehemías', 'Zorobabel', 'Jeremías'],
+      en: ['Ezra', 'Nehemiah', 'Zerubbabel', 'Jeremiah'],
+    },
+    reference: 'Esdras 7-10',
+  },
+  {
+    id: 'mardoqueo',
+    difficulty: 'medium',
+    testament: 'old',
+    name: { es: 'Mardoqueo', en: 'Mordecai' },
+    clues: {
+      es: [
+        'Crié a mi prima Ester como si fuera mi hija.',
+        'Descubrí un complot contra el rey de Persia.',
+        'Animé a Ester a interceder por su pueblo ante el rey.',
+      ],
+      en: [
+        'I raised my cousin Esther as my own daughter.',
+        'I uncovered a plot against the king of Persia.',
+        'I encouraged Esther to intercede for her people before the king.',
+      ],
+    },
+    options: {
+      es: ['Mardoqueo', 'Amán', 'Esdras', 'Booz'],
+      en: ['Mordecai', 'Haman', 'Ezra', 'Boaz'],
+    },
+    reference: 'Ester 2-4',
+  },
+  {
+    id: 'ciro',
+    difficulty: 'hard',
+    testament: 'old',
+    name: { es: 'Ciro', en: 'Cyrus' },
+    clues: {
+      es: [
+        'Fui rey de Persia.',
+        'El profeta Isaías anunció mi nombre mucho antes de mi reinado.',
+        'Decreté que los exiliados regresaran y reconstruyeran el templo de Jerusalén.',
+      ],
+      en: [
+        'I was king of Persia.',
+        'The prophet Isaiah announced my name long before my reign.',
+        'I decreed that the exiles could return and rebuild the temple in Jerusalem.',
+      ],
+    },
+    options: {
+      es: ['Ciro', 'Darío', 'Nabucodonosor', 'Josías'],
+      en: ['Cyrus', 'Darius', 'Nebuchadnezzar', 'Josiah'],
+    },
+    reference: 'Isaías 44-45; Esdras 1',
+  },
+  {
+    id: 'jesus',
+    difficulty: 'easy',
+    testament: 'new',
+    name: { es: 'Jesús', en: 'Jesus' },
+    clues: {
+      es: [
+        'Nací en Belén y crecí en Nazaret.',
+        'Enseñé acerca del reino de Dios y realicé muchas señales.',
+        'Morí en una cruz y resucité al tercer día.',
+      ],
+      en: [
+        'I was born in Bethlehem and grew up in Nazareth.',
+        'I taught about the kingdom of God and performed many signs.',
+        'I died on a cross and rose again on the third day.',
+      ],
+    },
+    options: {
+      es: ['Jesús', 'Juan el Bautista', 'Pedro', 'Pablo'],
+      en: ['Jesus', 'John the Baptist', 'Peter', 'Paul'],
+    },
+    reference: 'Lucas 2; Marcos 1; Lucas 24',
+  },
+  {
+    id: 'jose-nazaret',
+    difficulty: 'easy',
+    testament: 'new',
+    name: { es: 'José de Nazaret', en: 'Joseph of Nazareth' },
+    clues: {
+      es: [
+        'Era descendiente del rey David y trabajaba como carpintero.',
+        'Un ángel me dijo en sueños que recibiera a María como esposa.',
+        'Protegí al niño Jesús llevando a mi familia a Egipto.',
+      ],
+      en: [
+        'I was a descendant of King David and worked as a carpenter.',
+        'An angel told me in a dream to take Mary as my wife.',
+        'I protected the child Jesus by taking my family to Egypt.',
+      ],
+    },
+    options: {
+      es: ['José de Nazaret', 'José de Arimatea', 'Zacarías', 'Simeón'],
+      en: ['Joseph of Nazareth', 'Joseph of Arimathea', 'Zechariah', 'Simeon'],
+    },
+    reference: 'Mateo 1-2',
+  },
+  {
+    id: 'santiago',
+    difficulty: 'medium',
+    testament: 'new',
+    name: { es: 'Santiago', en: 'James' },
+    clues: {
+      es: [
+        'Era pescador e hijo de Zebedeo.',
+        'Mi hermano Juan y yo recibimos el apodo hijos del trueno.',
+        'Estuve con Jesús durante la transfiguración.',
+      ],
+      en: [
+        'I was a fisherman and a son of Zebedee.',
+        'My brother John and I were nicknamed sons of thunder.',
+        'I was with Jesus during the transfiguration.',
+      ],
+    },
+    options: {
+      es: ['Santiago', 'Juan', 'Andrés', 'Tomás'],
+      en: ['James', 'John', 'Andrew', 'Thomas'],
+    },
+    reference: 'Marcos 1; Marcos 3; Marcos 9',
+  },
+  {
+    id: 'judas-iscariote',
+    difficulty: 'medium',
+    testament: 'new',
+    name: { es: 'Judas Iscariote', en: 'Judas Iscariot' },
+    clues: {
+      es: [
+        'Fui escogido como uno de los doce apóstoles.',
+        'Estaba a cargo de la bolsa de dinero del grupo.',
+        'Entregué a Jesús por treinta piezas de plata.',
+      ],
+      en: [
+        'I was chosen as one of the twelve apostles.',
+        'I was in charge of the group\'s money bag.',
+        'I betrayed Jesus for thirty pieces of silver.',
+      ],
+    },
+    options: {
+      es: ['Judas Iscariote', 'Tomás', 'Mateo', 'Barrabás'],
+      en: ['Judas Iscariot', 'Thomas', 'Matthew', 'Barabbas'],
+    },
+    reference: 'Mateo 26; Juan 12',
+  },
+  {
+    id: 'lucas',
+    difficulty: 'medium',
+    testament: 'new',
+    name: { es: 'Lucas', en: 'Luke' },
+    clues: {
+      es: [
+        'Pablo me llamó el médico amado.',
+        'Acompañé a Pablo durante parte de sus viajes.',
+        'Escribí un Evangelio y el libro de Hechos.',
+      ],
+      en: [
+        'Paul called me the beloved physician.',
+        'I accompanied Paul during part of his journeys.',
+        'I wrote a Gospel and the book of Acts.',
+      ],
+    },
+    options: {
+      es: ['Lucas', 'Marcos', 'Mateo', 'Timoteo'],
+      en: ['Luke', 'Mark', 'Matthew', 'Timothy'],
+    },
+    reference: 'Lucas 1; Hechos 1; Colosenses 4',
+  },
+  {
+    id: 'marcos',
+    difficulty: 'medium',
+    testament: 'new',
+    name: { es: 'Marcos', en: 'Mark' },
+    clues: {
+      es: [
+        'También fui conocido como Juan Marcos.',
+        'La iglesia se reunía a orar en la casa de mi madre María.',
+        'Acompañé a Pablo y Bernabé, y más tarde Pablo dijo que yo le era útil.',
+      ],
+      en: [
+        'I was also known as John Mark.',
+        'The church gathered to pray at my mother Mary\'s house.',
+        'I traveled with Paul and Barnabas, and later Paul said I was useful to him.',
+      ],
+    },
+    options: {
+      es: ['Marcos', 'Lucas', 'Silas', 'Timoteo'],
+      en: ['Mark', 'Luke', 'Silas', 'Timothy'],
+    },
+    reference: 'Hechos 12-13; 2 Timoteo 4',
+  },
+  {
+    id: 'cornelio',
+    difficulty: 'medium',
+    testament: 'new',
+    name: { es: 'Cornelio', en: 'Cornelius' },
+    clues: {
+      es: [
+        'Era centurión romano y vivía en Cesarea.',
+        'Un ángel me indicó que enviara hombres a buscar a Pedro.',
+        'El Espíritu Santo descendió sobre mi casa mientras Pedro predicaba.',
+      ],
+      en: [
+        'I was a Roman centurion living in Caesarea.',
+        'An angel told me to send men to find Peter.',
+        'The Holy Spirit came upon my household while Peter preached.',
+      ],
+    },
+    options: {
+      es: ['Cornelio', 'Julio', 'Félix', 'Lidia'],
+      en: ['Cornelius', 'Julius', 'Felix', 'Lydia'],
+    },
+    reference: 'Hechos 10',
+  },
+  {
+    id: 'dorcas',
+    difficulty: 'easy',
+    testament: 'new',
+    name: { es: 'Dorcas', en: 'Dorcas' },
+    clues: {
+      es: [
+        'También me llamaban Tabita y vivía en Jope.',
+        'Ayudaba a los necesitados y confeccionaba túnicas.',
+        'Pedro oró por mí y volví a la vida.',
+      ],
+      en: [
+        'I was also called Tabitha and lived in Joppa.',
+        'I helped people in need and made robes.',
+        'Peter prayed for me and I was restored to life.',
+      ],
+    },
+    options: {
+      es: ['Dorcas', 'Lidia', 'Priscila', 'Marta'],
+      en: ['Dorcas', 'Lydia', 'Priscilla', 'Martha'],
+    },
+    reference: 'Hechos 9',
+  },
+  {
+    id: 'apolos',
+    difficulty: 'hard',
+    testament: 'new',
+    name: { es: 'Apolos', en: 'Apollos' },
+    clues: {
+      es: [
+        'Era un judío de Alejandría, elocuente y poderoso en las Escrituras.',
+        'Priscila y Aquila me explicaron con mayor precisión el camino de Dios.',
+        'Después ayudé mucho a los creyentes en Acaya.',
+      ],
+      en: [
+        'I was an eloquent Jew from Alexandria, mighty in the Scriptures.',
+        'Priscilla and Aquila explained the way of God to me more accurately.',
+        'Later I greatly helped the believers in Achaia.',
+      ],
+    },
+    options: {
+      es: ['Apolos', 'Aquila', 'Silas', 'Esteban'],
+      en: ['Apollos', 'Aquila', 'Silas', 'Stephen'],
+    },
+    reference: 'Hechos 18',
+  },
+  {
+    id: 'aquila',
+    difficulty: 'hard',
+    testament: 'new',
+    name: { es: 'Aquila', en: 'Aquila' },
+    clues: {
+      es: [
+        'Mi esposa Priscila y yo tuvimos que salir de Roma.',
+        'Compartí con Pablo el oficio de hacer tiendas.',
+        'Ayudamos a Apolos a comprender con mayor precisión el camino de Dios.',
+      ],
+      en: [
+        'My wife Priscilla and I had to leave Rome.',
+        'I shared the tentmaking trade with Paul.',
+        'We helped Apollos understand the way of God more accurately.',
+      ],
+    },
+    options: {
+      es: ['Aquila', 'Apolos', 'Bernabé', 'Silas'],
+      en: ['Aquila', 'Apollos', 'Barnabas', 'Silas'],
+    },
+    reference: 'Hechos 18',
+  },
+  {
+    id: 'febe',
+    difficulty: 'hard',
+    testament: 'new',
+    name: { es: 'Febe', en: 'Phoebe' },
+    clues: {
+      es: [
+        'Servía a la iglesia de Cencrea.',
+        'Ayudé a muchas personas, entre ellas al apóstol Pablo.',
+        'Pablo me recomendó a la iglesia de Roma al final de su carta.',
+      ],
+      en: [
+        'I served the church in Cenchreae.',
+        'I helped many people, including the apostle Paul.',
+        'Paul commended me to the church in Rome at the end of his letter.',
+      ],
+    },
+    options: {
+      es: ['Febe', 'Priscila', 'Lidia', 'Dorcas'],
+      en: ['Phoebe', 'Priscilla', 'Lydia', 'Dorcas'],
+    },
+    reference: 'Romanos 16',
+  },
+  {
+    id: 'onesimo',
+    difficulty: 'hard',
+    testament: 'new',
+    name: { es: 'Onésimo', en: 'Onesimus' },
+    clues: {
+      es: [
+        'Fui esclavo de un creyente llamado Filemón.',
+        'Conocí a Pablo mientras él estaba prisionero.',
+        'Pablo me envió de regreso, pidiendo que me recibieran como hermano amado.',
+      ],
+      en: [
+        'I was enslaved by a believer named Philemon.',
+        'I met Paul while he was a prisoner.',
+        'Paul sent me back, asking that I be welcomed as a beloved brother.',
+      ],
+    },
+    options: {
+      es: ['Onésimo', 'Filemón', 'Tíquico', 'Timoteo'],
+      en: ['Onesimus', 'Philemon', 'Tychicus', 'Timothy'],
+    },
+    reference: 'Filemón 1',
+  },
 ];

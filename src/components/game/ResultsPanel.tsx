@@ -1,7 +1,8 @@
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { RoundResult, SavedGameProgress } from '@/types/game';
+import { Language, PlayerSummary, RoundResult, SavedGameProgress } from '@/types/game';
+import { AchievementsPanel } from './AchievementsPanel';
 
 type ResultsPanelProps = {
   score: number;
@@ -9,8 +10,11 @@ type ResultsPanelProps = {
   answered: number;
   correctAnswers: number;
   totalRounds: number;
+  bestStreak: number;
   results: RoundResult[];
   progress: SavedGameProgress;
+  language: Language;
+  player1Result?: PlayerSummary;
   labels: {
     title: string;
     message: string;
@@ -28,7 +32,14 @@ type ResultsPanelProps = {
     reference: string;
     bestScore: string;
     bestAccuracy: string;
+    bestStreak: string;
     newRecord: string;
+    achievements: string;
+    share: string;
+    player1: string;
+    player2: string;
+    winner: string;
+    tie: string;
     rating: {
       excellent: string;
       good: string;
@@ -37,6 +48,7 @@ type ResultsPanelProps = {
   };
   onRestart: () => void;
   onSettings: () => void;
+  onShare: () => void;
 };
 
 export function ResultsPanel({
@@ -44,11 +56,15 @@ export function ResultsPanel({
   answered,
   correctAnswers,
   totalRounds,
+  bestStreak,
   results,
   progress,
+  language,
+  player1Result,
   labels,
   onRestart,
   onSettings,
+  onShare,
 }: ResultsPanelProps) {
   const accuracy = totalRounds > 0 ? Math.round((correctAnswers / totalRounds) * 100) : 0;
   const hasNewRecord = score >= progress.bestScore || accuracy >= progress.bestAccuracy;
@@ -65,6 +81,24 @@ export function ResultsPanel({
         style={styles.trophy}
       />
 
+      {player1Result && (
+        <View style={styles.vsCard}>
+          <View style={styles.vsRow}>
+            <Text style={styles.vsLabel}>{labels.player1}</Text>
+            <Text style={styles.vsValue}>{player1Result.score}</Text>
+          </View>
+          <View style={styles.vsRow}>
+            <Text style={styles.vsLabel}>{labels.player2}</Text>
+            <Text style={styles.vsValue}>{score}</Text>
+          </View>
+          <Text style={styles.vsWinner}>
+            {player1Result.score === score
+              ? labels.tie
+              : `${player1Result.score > score ? labels.player1 : labels.player2} ${labels.winner}`}
+          </Text>
+        </View>
+      )}
+
       <Text style={styles.score}>{score}</Text>
       <Text style={styles.best}>
         {labels.bestScore}: {bestScore}
@@ -76,7 +110,10 @@ export function ResultsPanel({
         <StatRow icon="✓" label={labels.correct} value={`${correctAnswers}`} />
         <StatRow icon="⏱" label={labels.accuracy} value={`${accuracy}%`} />
         <StatRow icon="★" label={labels.bestAccuracy} value={`${bestAccuracy}%`} />
+        <StatRow icon="🔥" label={labels.bestStreak} value={`${bestStreak}`} />
       </View>
+
+      <AchievementsPanel language={language} progress={progress} title={labels.achievements} />
 
       {results.length > 0 && (
         <View style={styles.review}>
@@ -97,6 +134,9 @@ export function ResultsPanel({
         </View>
       )}
 
+      <Pressable accessibilityRole="button" onPress={onShare} style={styles.shareButton}>
+        <Text style={styles.actionText}>📤 {labels.share}</Text>
+      </Pressable>
       <Pressable accessibilityRole="button" onPress={onSettings} style={styles.leaderboardButton}>
         <Text style={styles.actionText}>🏆 {labels.settings}</Text>
       </Pressable>
@@ -152,6 +192,37 @@ const styles = StyleSheet.create({
     color: '#FFE39B',
     fontSize: 14,
     fontWeight: '900',
+  },
+  vsCard: {
+    alignSelf: 'stretch',
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 8,
+    borderWidth: 1,
+    gap: 4,
+    padding: 10,
+  },
+  vsRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  vsLabel: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  vsValue: {
+    color: '#FFE39B',
+    fontSize: 16,
+    fontWeight: '900',
+  },
+  vsWinner: {
+    color: '#F5C77B',
+    fontSize: 13,
+    fontWeight: '900',
+    marginTop: 4,
+    textAlign: 'center',
   },
   record: {
     backgroundColor: '#F5C77B',
@@ -227,6 +298,17 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 15,
+  },
+  shareButton: {
+    alignItems: 'center',
+    alignSelf: 'stretch',
+    backgroundColor: '#B87525',
+    borderBottomColor: '#6E4416',
+    borderBottomWidth: 5,
+    borderColor: '#FFD08A',
+    borderRadius: 9,
+    borderWidth: 1,
+    paddingVertical: 12,
   },
   leaderboardButton: {
     alignItems: 'center',

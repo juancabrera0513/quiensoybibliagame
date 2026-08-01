@@ -6,11 +6,13 @@ type ProgressPanelProps = {
   totalRounds: number;
   score: number;
   answered: number;
+  streak: number;
   timeLeft?: number;
   labels: {
     progress: string;
     score: string;
     answered: string;
+    streak: string;
     timeLeft?: string;
   };
 };
@@ -20,6 +22,7 @@ export function ProgressPanel({
   totalRounds,
   score,
   answered,
+  streak,
   timeLeft,
   labels,
 }: ProgressPanelProps) {
@@ -45,6 +48,12 @@ export function ProgressPanel({
           <Text style={styles.label}>{labels.answered}</Text>
           <Text style={styles.value}>{answered}</Text>
         </View>
+        {streak >= 2 && (
+          <View>
+            <Text style={styles.label}>{labels.streak}</Text>
+            <Text style={[styles.value, styles.streakValue]}>🔥{streak}</Text>
+          </View>
+        )}
         {typeof timeLeft === 'number' && labels.timeLeft && (
           <View>
             <Text style={styles.label}>{labels.timeLeft}</Text>
@@ -86,6 +95,9 @@ const styles = StyleSheet.create({
   },
   danger: {
     color: '#A8463D',
+  },
+  streakValue: {
+    color: '#F5A51E',
   },
   track: {
     backgroundColor: '#031014',

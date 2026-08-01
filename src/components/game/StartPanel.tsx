@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated';
 
@@ -6,18 +7,28 @@ import {
   DifficultyFilter,
   GameMode,
   GameSettings,
+  Language,
+  PlayerCount,
   SavedGameProgress,
   TestamentFilter,
 } from '@/types/game';
+import { AchievementsPanel } from './AchievementsPanel';
+import { CategoryRecordsPanel } from './CategoryRecordsPanel';
+
+type SetupTab = 'play' | 'stats';
 
 type StartPanelProps = {
   labels: {
     start: string;
+    tabPlay: string;
+    tabStats: string;
     rounds: string;
     mode: string;
     difficulty: string;
     testament: string;
     category: string;
+    players: string;
+    playersOptions: Record<PlayerCount, string>;
     sound: string;
     soundOn: string;
     soundOff: string;
@@ -37,6 +48,8 @@ type StartPanelProps = {
     bestAccuracy: string;
     gamesPlayed: string;
     resetProgress: string;
+    achievements: string;
+    categoryRecords: string;
     modeOptions: Record<GameMode, string>;
     difficultyOptions: Record<DifficultyFilter, string>;
     testamentOptions: Record<TestamentFilter, string>;
@@ -44,6 +57,7 @@ type StartPanelProps = {
   };
   settings: GameSettings;
   progress: SavedGameProgress;
+  language: Language;
   availableCount: number;
   onChange: (settings: Partial<GameSettings>) => void;
   onStart: () => void;
@@ -54,17 +68,20 @@ const modeOptions: GameMode[] = ['classic', 'timed'];
 const difficultyOptions: DifficultyFilter[] = ['mixed', 'easy', 'medium', 'hard'];
 const testamentOptions: TestamentFilter[] = ['all', 'old', 'new'];
 const categoryOptions: CharacterCategory[] = ['all', 'women', 'prophets', 'disciples', 'kings', 'leaders'];
+const playerOptions: PlayerCount[] = [1, 2];
 const roundOptions = [3, 5, 10, 15, 20, 25, 30];
 
 export function StartPanel({
   labels,
   settings,
   progress,
+  language,
   availableCount,
   onChange,
   onStart,
   onResetProgress,
 }: StartPanelProps) {
+  const [activeTab, setActiveTab] = useState<SetupTab>('play');
   const filteredRoundOptions = roundOptions.filter((rounds) => rounds <= availableCount);
 
   return (
@@ -73,97 +90,162 @@ export function StartPanel({
         {labels.start}
       </Animated.Text>
 
-      <Animated.View entering={ZoomIn.delay(140).duration(340)} style={styles.summary}>
-        <Text style={styles.summaryValue}>{settings.rounds}</Text>
-        <Text style={styles.summaryLabel}>{labels.selectedRounds}</Text>
-        <Text style={styles.summaryHint}>{labels.ready}</Text>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(190).duration(320)} style={styles.section}>
-        <Text style={styles.sectionTitle}>{labels.mode}</Text>
-        <View style={styles.choiceGrid}>
-          {modeOptions.map((option) => (
-            <ChoiceButton
-              isSelected={settings.mode === option}
-              key={option}
-              label={labels.modeOptions[option]}
-              onPress={() => onChange({ mode: option })}
-            />
-          ))}
-        </View>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(220).duration(320)} style={styles.section}>
-        <Text style={styles.sectionTitle}>{labels.difficulty}</Text>
-        <View style={styles.choiceGrid}>
-          {difficultyOptions.map((option) => (
-            <ChoiceButton
-              isSelected={settings.difficulty === option}
-              key={option}
-              label={labels.difficultyOptions[option]}
-              onPress={() => onChange({ difficulty: option })}
-            />
-          ))}
-        </View>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(250).duration(320)} style={styles.section}>
-        <Text style={styles.sectionTitle}>{labels.testament}</Text>
-        <View style={styles.choiceGrid}>
-          {testamentOptions.map((option) => (
-            <ChoiceButton
-              isSelected={settings.testament === option}
-              key={option}
-              label={labels.testamentOptions[option]}
-              onPress={() => onChange({ testament: option })}
-            />
-          ))}
-        </View>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(280).duration(320)} style={styles.section}>
-        <Text style={styles.sectionTitle}>{labels.category}</Text>
-        <View style={styles.choiceGrid}>
-          {categoryOptions.map((option) => (
-            <ChoiceButton
-              isSelected={settings.category === option}
-              key={option}
-              label={labels.categoryOptions[option]}
-              onPress={() => onChange({ category: option })}
-            />
-          ))}
-        </View>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(310).duration(320)} style={styles.section}>
-        <Text style={styles.sectionTitle}>{labels.rounds}</Text>
-        <View style={styles.choiceGrid}>
-          {filteredRoundOptions.map((rounds) => (
-            <ChoiceButton
-              isSelected={settings.rounds === rounds}
-              key={rounds}
-              label={`${rounds}`}
-              onPress={() => onChange({ rounds })}
-            />
-          ))}
-        </View>
-        <Text style={styles.helper}>{labels.roundOptions}</Text>
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(340).duration(320)} style={styles.progressRow}>
-        <ProgressStat label={labels.bestScore} value={`${progress.bestScore}`} />
-        <ProgressStat label={labels.bestAccuracy} value={`${progress.bestAccuracy}%`} />
-        <ProgressStat label={labels.gamesPlayed} value={`${progress.gamesPlayed}`} />
-      </Animated.View>
-
-      <Animated.View entering={FadeInUp.delay(370).duration(320)} style={styles.actions}>
-        <Pressable accessibilityRole="button" onPress={onStart} style={styles.playButton}>
-          <Text style={styles.playText}>{labels.play}</Text>
+      <Animated.View entering={FadeInUp.delay(110).duration(300)} style={styles.tabBar}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setActiveTab('play')}
+          style={[styles.tabButton, activeTab === 'play' && styles.tabButtonActive]}>
+          <Text style={[styles.tabText, activeTab === 'play' && styles.tabTextActive]}>
+            {labels.tabPlay}
+          </Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={onResetProgress} style={styles.resetButton}>
-          <Text style={styles.resetText}>{labels.resetProgress}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setActiveTab('stats')}
+          style={[styles.tabButton, activeTab === 'stats' && styles.tabButtonActive]}>
+          <Text style={[styles.tabText, activeTab === 'stats' && styles.tabTextActive]}>
+            {labels.tabStats}
+          </Text>
         </Pressable>
       </Animated.View>
+
+      {activeTab === 'play' && (
+        <>
+          <Animated.View entering={ZoomIn.delay(140).duration(340)} style={styles.summary}>
+            <Text style={styles.summaryValue}>{settings.rounds}</Text>
+            <Text style={styles.summaryLabel}>{labels.selectedRounds}</Text>
+            <Text style={styles.summaryHint}>{labels.ready}</Text>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(190).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.mode}</Text>
+            <View style={styles.choiceGrid}>
+              {modeOptions.map((option) => (
+                <ChoiceButton
+                  isSelected={settings.mode === option}
+                  key={option}
+                  label={labels.modeOptions[option]}
+                  onPress={() => onChange({ mode: option })}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(220).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.difficulty}</Text>
+            <View style={styles.choiceGrid}>
+              {difficultyOptions.map((option) => (
+                <ChoiceButton
+                  isSelected={settings.difficulty === option}
+                  key={option}
+                  label={labels.difficultyOptions[option]}
+                  onPress={() => onChange({ difficulty: option })}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(250).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.testament}</Text>
+            <View style={styles.choiceGrid}>
+              {testamentOptions.map((option) => (
+                <ChoiceButton
+                  isSelected={settings.testament === option}
+                  key={option}
+                  label={labels.testamentOptions[option]}
+                  onPress={() => onChange({ testament: option })}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(280).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.category}</Text>
+            <View style={styles.choiceGrid}>
+              {categoryOptions.map((option) => (
+                <ChoiceButton
+                  isSelected={settings.category === option}
+                  key={option}
+                  label={labels.categoryOptions[option]}
+                  onPress={() => onChange({ category: option })}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(295).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.players}</Text>
+            <View style={styles.choiceGrid}>
+              {playerOptions.map((option) => (
+                <ChoiceButton
+                  isSelected={settings.players === option}
+                  key={option}
+                  label={labels.playersOptions[option]}
+                  onPress={() => onChange({ players: option })}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(310).duration(320)} style={styles.section}>
+            <Text style={styles.sectionTitle}>{labels.rounds}</Text>
+            <View style={styles.choiceGrid}>
+              {filteredRoundOptions.map((rounds) => (
+                <ChoiceButton
+                  isSelected={settings.rounds === rounds}
+                  key={rounds}
+                  label={`${rounds}`}
+                  onPress={() => onChange({ rounds })}
+                />
+              ))}
+            </View>
+            <Text style={styles.helper}>{labels.roundOptions}</Text>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(325).duration(320)} style={styles.howToPlay}>
+            <Text style={styles.sectionTitle}>{labels.howToPlay}</Text>
+            <Text style={styles.howToPlayItem}>• {labels.instructionOne}</Text>
+            <Text style={styles.howToPlayItem}>• {labels.instructionTwo}</Text>
+            <Text style={styles.howToPlayItem}>• {labels.instructionThree}</Text>
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(370).duration(320)} style={styles.actions}>
+            <Pressable accessibilityRole="button" onPress={onStart} style={styles.playButton}>
+              <Text style={styles.playText}>{labels.play}</Text>
+            </Pressable>
+          </Animated.View>
+        </>
+      )}
+
+      {activeTab === 'stats' && (
+        <>
+          <Animated.View entering={FadeInUp.delay(140).duration(320)} style={styles.progressRow}>
+            <ProgressStat label={labels.bestScore} value={`${progress.bestScore}`} />
+            <ProgressStat label={labels.bestAccuracy} value={`${progress.bestAccuracy}%`} />
+            <ProgressStat label={labels.gamesPlayed} value={`${progress.gamesPlayed}`} />
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(180).duration(320)} style={styles.section}>
+            <AchievementsPanel language={language} progress={progress} title={labels.achievements} />
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(220).duration(320)} style={styles.section}>
+            <CategoryRecordsPanel
+              accuracyLabel={labels.bestAccuracy}
+              categoryLabels={labels.categoryOptions}
+              progress={progress}
+              scoreLabel={labels.bestScore}
+              title={labels.categoryRecords}
+            />
+          </Animated.View>
+
+          <Animated.View entering={FadeInUp.delay(260).duration(320)} style={styles.actions}>
+            <Pressable accessibilityRole="button" onPress={onResetProgress} style={styles.resetButton}>
+              <Text style={styles.resetText}>{labels.resetProgress}</Text>
+            </Pressable>
+          </Animated.View>
+        </>
+      )}
     </Animated.View>
   );
 }
@@ -214,6 +296,32 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     letterSpacing: 0,
     textTransform: 'uppercase',
+  },
+  tabBar: {
+    backgroundColor: '#0E3038',
+    borderColor: '#2B5C66',
+    borderRadius: 999,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 4,
+    padding: 4,
+  },
+  tabButton: {
+    alignItems: 'center',
+    borderRadius: 999,
+    flex: 1,
+    paddingVertical: 10,
+  },
+  tabButtonActive: {
+    backgroundColor: '#61AD19',
+  },
+  tabText: {
+    color: '#9ED7D8',
+    fontSize: 13,
+    fontWeight: '900',
+  },
+  tabTextActive: {
+    color: '#FFFFFF',
   },
   summary: {
     alignItems: 'center',
@@ -286,6 +394,20 @@ const styles = StyleSheet.create({
     color: '#9ED7D8',
     fontSize: 12,
     fontWeight: '700',
+  },
+  howToPlay: {
+    backgroundColor: '#0E3038',
+    borderColor: '#2B5C66',
+    borderRadius: 8,
+    borderWidth: 1,
+    gap: 6,
+    padding: 12,
+  },
+  howToPlayItem: {
+    color: '#BFE0DE',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   progressRow: {
     flexDirection: 'row',

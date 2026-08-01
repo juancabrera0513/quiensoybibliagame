@@ -8,11 +8,13 @@ export type Testament = 'old' | 'new';
 
 export type TestamentFilter = Testament | 'all';
 
-export type GamePhase = 'setup' | 'playing' | 'completed';
+export type GamePhase = 'setup' | 'playing' | 'handoff' | 'completed';
 
 export type GameMode = 'classic' | 'timed';
 
 export type CharacterCategory = 'all' | 'women' | 'prophets' | 'disciples' | 'kings' | 'leaders';
+
+export type PlayerCount = 1 | 2;
 
 export type GameSettings = {
   mode: GameMode;
@@ -21,6 +23,7 @@ export type GameSettings = {
   category: CharacterCategory;
   rounds: number;
   soundEnabled: boolean;
+  players: PlayerCount;
 };
 
 export type RoundResult = {
@@ -33,12 +36,31 @@ export type RoundResult = {
   reference?: string;
 };
 
+export type PlayerSummary = {
+  score: number;
+  correctAnswers: number;
+  bestStreak: number;
+};
+
+export type CategoryRecord = {
+  bestScore: number;
+  bestAccuracy: number;
+};
+
 export type SavedGameProgress = {
   gamesPlayed: number;
   bestScore: number;
   bestAccuracy: number;
   lastScore: number;
   lastAccuracy: number;
+  bestStreak: number;
+  perfectGames: number;
+  oldTestamentCorrect: number;
+  newTestamentCorrect: number;
+  categoryBests: Partial<Record<CharacterCategory, CategoryRecord>>;
+  reviewPromptCount: number;
+  lastReviewPromptAtGamesPlayed: number;
+  hasRequestedNativeReview: boolean;
 };
 
 export type LocalizedText = {
@@ -67,12 +89,18 @@ export type GameState = {
   settings: GameSettings;
   roundIds: string[];
   roundIndex: number;
+  roundOptionIds: string[];
   revealedClues: number;
+  freeRevealClues: number;
   selectedOptionId?: string;
   isCorrect?: boolean;
   score: number;
   answered: number;
   correctAnswers: number;
+  streak: number;
+  bestStreak: number;
+  activePlayer: PlayerCount;
+  player1Result?: PlayerSummary;
   results: RoundResult[];
   completed: boolean;
 };

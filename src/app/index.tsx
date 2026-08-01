@@ -1,19 +1,46 @@
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ClueCard } from '@/components/game/ClueCard';
 import { FeedbackPanel } from '@/components/game/FeedbackPanel';
+import { HandoffPanel } from '@/components/game/HandoffPanel';
 import { LanguageToggle } from '@/components/game/LanguageToggle';
 import { OptionGrid } from '@/components/game/OptionGrid';
 import { ProgressPanel } from '@/components/game/ProgressPanel';
 import { ResultsPanel } from '@/components/game/ResultsPanel';
+import { ReviewPromptModal } from '@/components/game/ReviewPromptModal';
 import { StartPanel } from '@/components/game/StartPanel';
 import { useGame } from '@/hooks/use-game';
-import { pointsForClues } from '@/lib/game-engine';
+import { useRewardedClueAd } from '@/hooks/use-rewarded-clue-ad';
+import { Language } from '@/types/game';
+
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.juanp.quiensoybiblia';
+
+function buildShareMessage(
+  language: Language,
+  score: number,
+  correctAnswers: number,
+  totalRounds: number,
+  accuracy: number
+) {
+  if (language === 'es') {
+    return `¡Obtuve ${score} puntos en ¿Quién Soy? Biblia! 🎯\nAcerté ${correctAnswers}/${totalRounds} personajes bíblicos (${accuracy}% de precisión).\n¿Puedes superarme?\n\n${PLAY_STORE_URL}`;
+  }
+
+  return `I scored ${score} points in ¿Quién Soy? Biblia! 🎯\nI got ${correctAnswers}/${totalRounds} Bible characters right (${accuracy}% accuracy).\nCan you beat me?\n\n${PLAY_STORE_URL}`;
+}
 
 const copy = {
   es: {
@@ -21,11 +48,27 @@ const copy = {
     title: '¿Quién Soy? Biblia',
     description: 'Adivina personajes de la Biblia con pistas.',
     start: 'Nueva partida',
+    tabPlay: 'Jugar',
+    tabStats: 'Logros y récords',
     rounds: 'Rondas',
     modeLabel: 'Modo',
     difficultyLabel: 'Dificultad',
     testamentLabel: 'Colección',
     categoryLabel: 'Categoría',
+    playersLabel: 'Jugadores',
+    playersOptions: { 1: 'Individual', 2: 'Pasar y jugar (2)' },
+    achievements: 'Logros',
+    categoryRecords: 'Récords por categoría',
+    streak: 'Racha',
+    reviewPrompt: {
+      question: '¿Te está gustando ¿Quién Soy? Biblia?',
+      yes: '😊 Sí',
+      no: '😕 No mucho',
+      feedbackPrompt: '¿Nos cuentas qué podemos mejorar?',
+      sendFeedback: 'Enviar feedback',
+      close: 'Cerrar',
+      feedbackSubject: 'Feedback - ¿Quién Soy? Biblia',
+    },
     soundLabel: 'Efectos del juego',
     soundOn: 'Con efectos',
     soundOff: 'Sin efectos',
@@ -49,6 +92,8 @@ const copy = {
     resetProgress: 'Reiniciar récords',
     clueLabel: '¿Quién soy?',
     reveal: 'Revelar otra pista',
+    revealWithAd: 'Ver anuncio: pista gratis',
+    revealWithAdLoading: 'Preparando anuncio…',
     progress: 'Ronda',
     score: 'Puntos',
     answered: 'Jugadas',
@@ -81,12 +126,25 @@ const copy = {
       reference: 'Referencia',
       bestScore: 'Récord',
       bestAccuracy: 'Mejor precisión',
+      bestStreak: 'Mejor racha',
       newRecord: 'Nuevo récord guardado',
+      achievements: 'Logros',
+      share: 'Compartir resultado',
+      player1: 'Jugador 1',
+      player2: 'Jugador 2',
+      winner: 'gana',
+      tie: '¡Empate!',
       rating: {
         excellent: 'Excelente memoria bíblica.',
         good: 'Vas muy bien; unas pistas menos y sube el puntaje.',
         practice: 'Buen repaso. La próxima ronda puede salir mucho mejor.',
       },
+    },
+    handoff: {
+      title: 'Turno completado',
+      message: 'Pasa el dispositivo al Jugador 2 y presiona comenzar cuando esté listo.',
+      player1Score: 'Puntos del Jugador 1',
+      start: 'Comenzar turno de Jugador 2',
     },
     difficulty: {
       mixed: 'Mixta',
@@ -117,11 +175,27 @@ const copy = {
     title: '¿Quién Soy? Biblia',
     description: 'Guess Bible characters with clues.',
     start: 'New game',
+    tabPlay: 'Play',
+    tabStats: 'Achievements & records',
     rounds: 'Rounds',
     modeLabel: 'Mode',
     difficultyLabel: 'Difficulty',
     testamentLabel: 'Collection',
     categoryLabel: 'Category',
+    playersLabel: 'Players',
+    playersOptions: { 1: 'Single player', 2: 'Pass & play (2)' },
+    achievements: 'Achievements',
+    categoryRecords: 'Category records',
+    streak: 'Streak',
+    reviewPrompt: {
+      question: 'Are you enjoying ¿Quién Soy? Biblia?',
+      yes: '😊 Yes',
+      no: '😕 Not really',
+      feedbackPrompt: 'Want to tell us what to improve?',
+      sendFeedback: 'Send feedback',
+      close: 'Close',
+      feedbackSubject: 'Feedback - ¿Quién Soy? Biblia',
+    },
     soundLabel: 'Sound',
     soundOn: 'On',
     soundOff: 'Silent',
@@ -145,6 +219,8 @@ const copy = {
     resetProgress: 'Reset records',
     clueLabel: 'Who am I?',
     reveal: 'Reveal another clue',
+    revealWithAd: 'Watch ad: free clue',
+    revealWithAdLoading: 'Preparing ad…',
     progress: 'Round',
     score: 'Score',
     answered: 'Answered',
@@ -177,12 +253,25 @@ const copy = {
       reference: 'Reference',
       bestScore: 'Record',
       bestAccuracy: 'Best accuracy',
+      bestStreak: 'Best streak',
       newRecord: 'New record saved',
+      achievements: 'Achievements',
+      share: 'Share result',
+      player1: 'Player 1',
+      player2: 'Player 2',
+      winner: 'wins',
+      tie: 'Tie!',
       rating: {
         excellent: 'Excellent Bible memory.',
         good: 'You are close; fewer clues will lift the score.',
         practice: 'Good review. The next round can be much stronger.',
       },
+    },
+    handoff: {
+      title: 'Turn complete',
+      message: 'Pass the device to Player 2 and press start when ready.',
+      player1Score: 'Player 1 score',
+      start: 'Start Player 2 turn',
     },
     difficulty: {
       mixed: 'Mixed',
@@ -215,15 +304,21 @@ export default function HomeScreen() {
     state,
     currentCharacter,
     visibleClues,
+    answerOptions,
     selectedOption,
     playableCharacters,
     progress,
     timeLeft,
     totalRounds,
     maxScore,
+    accuracy,
     canRevealMore,
+    currentPoints,
+    revealCost,
     startGame,
+    startNextPlayer,
     revealClue,
+    revealClueWithAd,
     chooseAnswer,
     nextCharacter,
     replayGame,
@@ -231,12 +326,27 @@ export default function HomeScreen() {
     changeLanguage,
     changeSettings,
     resetProgress,
+    showReviewPrompt,
+    dismissReviewPrompt,
+    acceptReviewPrompt,
   } = useGame();
+  const rewardedClueAd = useRewardedClueAd(revealClueWithAd);
   const { height } = useWindowDimensions();
   const language = state.language;
   const text = copy[language];
   const isAnswered = typeof state.isCorrect === 'boolean';
   const [showSetup, setShowSetup] = useState(false);
+  const revealCostLabel =
+    revealCost > 0
+      ? language === 'es'
+        ? `-${revealCost} punto${revealCost === 1 ? '' : 's'}`
+        : `-${revealCost} point${revealCost === 1 ? '' : 's'}`
+      : undefined;
+  const handleShare = () => {
+    Share.share({
+      message: buildShareMessage(language, state.score, state.correctAnswers, totalRounds, accuracy),
+    });
+  };
   const isLanding = state.phase === 'setup' && !showSetup;
   const isSetup = state.phase === 'setup' && showSetup;
   const landingHeight = Math.max(620, height - 54);
@@ -339,11 +449,17 @@ export default function HomeScreen() {
               availableCount={playableCharacters.length}
               labels={{
                 start: text.start,
+                tabPlay: text.tabPlay,
+                tabStats: text.tabStats,
                 rounds: text.rounds,
                 mode: text.modeLabel,
                 difficulty: text.difficultyLabel,
                 testament: text.testamentLabel,
                 category: text.categoryLabel,
+                players: text.playersLabel,
+                playersOptions: text.playersOptions,
+                achievements: text.achievements,
+                categoryRecords: text.categoryRecords,
                 sound: text.soundLabel,
                 soundOn: text.soundOn,
                 soundOff: text.soundOff,
@@ -368,6 +484,7 @@ export default function HomeScreen() {
                 testamentOptions: text.testament,
                 categoryOptions: text.category,
               }}
+              language={language}
               onChange={changeSettings}
               onResetProgress={resetProgress}
               onStart={beginGame}
@@ -376,14 +493,22 @@ export default function HomeScreen() {
             />
           )}
 
+          {state.phase === 'handoff' && (
+            <HandoffPanel labels={text.handoff} onStart={startNextPlayer} player1Score={state.score} />
+          )}
+
           {state.phase === 'completed' && (
             <ResultsPanel
               answered={state.answered}
+              bestStreak={Math.max(state.bestStreak, state.player1Result?.bestStreak ?? 0)}
               correctAnswers={state.correctAnswers}
               labels={text.final}
+              language={language}
               maxScore={maxScore}
               onRestart={replayGame}
               onSettings={goToSetup}
+              onShare={handleShare}
+              player1Result={state.player1Result}
               progress={progress}
               results={state.results}
               score={state.score}
@@ -398,6 +523,7 @@ export default function HomeScreen() {
                 labels={text}
                 round={state.roundIndex + 1}
                 score={state.score}
+                streak={state.streak}
                 timeLeft={state.settings.mode === 'timed' ? timeLeft : undefined}
                 totalRounds={totalRounds}
               />
@@ -420,10 +546,15 @@ export default function HomeScreen() {
               </View>
 
               <ClueCard
+                adRevealLabel={text.revealWithAd}
+                adRevealLoadingLabel={text.revealWithAdLoading}
                 canRevealMore={canRevealMore}
+                canRevealWithAd={rewardedClueAd.isReady}
                 clueLabel={text.clueLabel}
                 clues={visibleClues}
                 onReveal={revealClue}
+                onRevealWithAd={() => rewardedClueAd.show()}
+                revealCostLabel={revealCostLabel}
                 revealLabel={text.reveal}
               />
 
@@ -433,26 +564,35 @@ export default function HomeScreen() {
                   answered={isAnswered}
                   correctAnswer={currentCharacter.name[language]}
                   onChoose={chooseAnswer}
-                  options={currentCharacter.options[language]}
+                  options={answerOptions}
                   selectedOption={selectedOption}
                 />
               </View>
 
               <FeedbackPanel
                 answer={currentCharacter.name[language]}
+                characterId={currentCharacter.id}
                 isCorrect={state.isCorrect}
                 labels={{
                   ...text,
                   next: state.roundIndex + 1 === totalRounds ? text.seeResults : text.next,
                 }}
                 onNext={nextCharacter}
-                points={pointsForClues(state.revealedClues)}
+                points={currentPoints}
                 reference={currentCharacter.reference}
               />
             </>
           )}
         </ScrollView>
       </SafeAreaView>
+
+      <ReviewPromptModal
+        labels={text.reviewPrompt}
+        onClose={dismissReviewPrompt}
+        onNegative={() => {}}
+        onPositive={acceptReviewPrompt}
+        visible={showReviewPrompt}
+      />
     </View>
   );
 }

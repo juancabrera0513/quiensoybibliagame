@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Vibration } from 'react-native';
 import { useAudioPlayer } from 'expo-audio';
+import { isAvailableAsync, requestReview } from 'expo-store-review';
 
 import { bibleCharacters } from '@/data/characters';
 import {
@@ -10,21 +11,28 @@ import {
   getCurrentCharacter,
   getMaxScore,
   getPlayableCharacters,
+  getRoundOptionLabels,
+  getScoringClueCount,
   getVisibleClues,
   goToNextCharacter,
+  pointsForClues,
   replayGame,
   returnToSetup,
+  revealClueWithAd,
   revealNextClue,
   setGameSettings,
   setLanguage,
   startGame,
+  startNextPlayer as startNextPlayerRound,
 } from '@/lib/game-engine';
 import {
   emptyProgress,
   loadProgress,
+  recordReviewPromptOutcome,
   resetProgress,
   saveCompletedGame,
 } from '@/lib/progress-storage';
+import { shouldShowReviewPrompt } from '@/lib/review-prompt';
 import { GameSettings, Language } from '@/types/game';
 
 const TIMED_ROUND_SECONDS = 20;
@@ -38,12 +46,14 @@ export function useGame() {
   const [state, setState] = useState(() => createInitialGameState(characters, 'es'));
   const [progress, setProgress] = useState(emptyProgress);
   const [timeLeft, setTimeLeft] = useState(TIMED_ROUND_SECONDS);
+  const [showReviewPrompt, setShowReviewPrompt] = useState(false);
   const savedCompletedRoundKey = useRef<string | undefined>(undefined);
   const correctPlayer = useAudioPlayer(require('@/assets/audio/correct.wav'));
   const wrongPlayer = useAudioPlayer(require('@/assets/audio/wrong.wav'));
   const currentCharacter =
     state.roundIds.length > 0 ? getCurrentCharacter(state, characters) : undefined;
   const visibleClues = currentCharacter ? getVisibleClues(currentCharacter, state) : [];
+  const answerOptions = getRoundOptionLabels(characters, state.roundOptionIds, state.language);
   const selectedOption = getCharacterNameById(characters, state.selectedOptionId, state.language);
   const playableCharacters = getPlayableCharacters(characters, state.settings);
   const totalRounds = state.roundIds.length || state.settings.rounds;
@@ -69,15 +79,74 @@ export function useGame() {
       return;
     }
 
-    const completedRoundKey = `${state.roundIds.join(',')}:${state.score}:${state.correctAnswers}`;
+    const completedRoundKey = `${state.roundIds.join(',')}:${state.score}:${state.correctAnswers}:${state.activePlayer}`;
 
     if (savedCompletedRoundKey.current === completedRoundKey) {
       return;
     }
 
     savedCompletedRoundKey.current = completedRoundKey;
-    saveCompletedGame(progress, state.score, accuracy).then(setProgress);
-  }, [accuracy, progress, state.correctAnswers, state.phase, state.roundIds, state.score]);
+
+    const player1Accuracy = state.player1Result
+      ? totalRounds > 0
+        ? Math.round((state.player1Result.correctAnswers / totalRounds) * 100)
+        : 0
+      : undefined;
+    const finalScore = state.player1Result
+      ? Math.max(state.player1Result.score, state.score)
+      : state.score;
+    const finalAccuracy = state.player1Result
+      ? Math.max(player1Accuracy ?? 0, accuracy)
+      : accuracy;
+    const finalBestStreak = Math.max(state.bestStreak, state.player1Result?.bestStreak ?? 0);
+    const isPerfect = accuracy === 100 || player1Accuracy === 100;
+
+    let oldTestamentCorrectDelta = 0;
+    let newTestamentCorrectDelta = 0;
+    state.results.forEach((result) => {
+      if (!result.isCorrect) {
+        return;
+      }
+      const character = characters.find((item) => item.id === result.characterId);
+      if (character?.testament === 'old') {
+        oldTestamentCorrectDelta += 1;
+      } else if (character?.testament === 'new') {
+        newTestamentCorrectDelta += 1;
+      }
+    });
+
+    saveCompletedGame(progress, {
+      score: finalScore,
+      accuracy: finalAccuracy,
+      bestStreak: finalBestStreak,
+      isPerfect,
+      oldTestamentCorrectDelta,
+      newTestamentCorrectDelta,
+      category: state.settings.category,
+    }).then(async (nextProgress) => {
+      setProgress(nextProgress);
+
+      if (shouldShowReviewPrompt(nextProgress, finalAccuracy) && (await isAvailableAsync())) {
+        const updatedProgress = await recordReviewPromptOutcome(nextProgress, false);
+        setProgress(updatedProgress);
+        setShowReviewPrompt(true);
+      }
+    });
+  }, [
+    accuracy,
+    characters,
+    progress,
+    state.activePlayer,
+    state.bestStreak,
+    state.correctAnswers,
+    state.phase,
+    state.player1Result,
+    state.results,
+    state.roundIds,
+    state.score,
+    state.settings.category,
+    totalRounds,
+  ]);
 
   const chooseAnswer = useCallback(
     (option: string) => {
@@ -128,8 +197,15 @@ export function useGame() {
   return {
     state,
     characters,
+    showReviewPrompt,
+    dismissReviewPrompt: () => setShowReviewPrompt(false),
+    acceptReviewPrompt: () => {
+      requestReview();
+      recordReviewPromptOutcome(progress, true).then(setProgress);
+    },
     currentCharacter,
     visibleClues,
+    answerOptions,
     selectedOption,
     playableCharacters,
     progress,
@@ -142,18 +218,32 @@ export function useGame() {
       !!currentCharacter &&
       !state.selectedOptionId &&
       state.revealedClues < currentCharacter.clues[state.language].length,
+    currentPoints: pointsForClues(getScoringClueCount(state)),
+    revealCost: Math.max(
+      0,
+      pointsForClues(getScoringClueCount(state)) - pointsForClues(getScoringClueCount(state) + 1)
+    ),
     startGame: () => {
       setTimeLeft(TIMED_ROUND_SECONDS);
       setState((current) => startGame(current, characters));
+    },
+    startNextPlayer: () => {
+      setTimeLeft(TIMED_ROUND_SECONDS);
+      setState((current) => startNextPlayerRound(current, characters));
     },
     revealClue: () =>
       setState((current) =>
         currentCharacter ? revealNextClue(current, currentCharacter) : current
       ),
+    revealClueWithAd: useCallback(() => {
+      setState((current) =>
+        currentCharacter ? revealClueWithAd(current, currentCharacter) : current
+      );
+    }, [currentCharacter]),
     chooseAnswer,
     nextCharacter: () => {
       setTimeLeft(TIMED_ROUND_SECONDS);
-      setState((current) => goToNextCharacter(current));
+      setState((current) => goToNextCharacter(current, characters));
     },
     replayGame: () => {
       setTimeLeft(TIMED_ROUND_SECONDS);

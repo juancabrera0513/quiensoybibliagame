@@ -5,7 +5,7 @@ Juego bíblico bilingüe de adivinanzas construido con Expo SDK 56, React Native
 ## Funciones
 
 - Juego en español e inglés.
-- Banco de personajes del Antiguo y Nuevo Testamento.
+- Banco de 80 personajes del Antiguo y Nuevo Testamento.
 - Filtros por dificultad y colección bíblica.
 - Filtros por categoría: mujeres, profetas, discípulos, reyes y líderes.
 - Modo sin tiempo y modo contrarreloj.
@@ -14,7 +14,13 @@ Juego bíblico bilingüe de adivinanzas construido con Expo SDK 56, React Native
 - Retroalimentación inmediata por respuesta.
 - Resumen final con puntaje, máximo posible, aciertos, precisión y repaso por ronda.
 - Animaciones de entrada en inicio, progreso, pistas, opciones y retroalimentación.
+- Racha de aciertos consecutivos con puntos extra.
+- Logros desbloqueables con explicación de cómo conseguirlos.
+- Récords locales por categoría, además del récord general.
+- Compartir resultado (puntaje y precisión) con otras apps.
+- Modo "pasar y jugar" para 2 personas, cada una con personajes distintos en su turno.
 - Progreso local con récord, mejor precisión y partidas jugadas.
+- Anuncio de video recompensado opcional (Google AdMob) para revelar una pista extra sin perder puntos.
 - Sonidos cortos y vibración ligera al responder, con opción de silencio.
 - Icono y splash personalizados para el juego.
 - Diseño responsive para móvil y web.
@@ -91,6 +97,9 @@ npx eas build:configure
 - `src/lib/progress-storage.ts`: guardado local de récords y progreso.
 - `src/hooks/use-game.ts`: estado y acciones del juego.
 - `src/types/game.ts`: tipos compartidos.
+- `src/lib/achievements.ts`: definición de logros y condiciones de desbloqueo.
+- `src/constants/portraits.ts`: mapa de retratos por personaje.
+- `plugins/withPinnedGradleVersion.js`: config plugin que fija la versión de Gradle en cada `expo prebuild` (evita un bug de compatibilidad con la versión que trae React Native por defecto).
 - `eas.json`: perfiles de build para development, preview, preview simulator y production.
 
 ## Validación realizada
